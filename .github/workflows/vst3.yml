@@ -1,0 +1,55 @@
+name: VST3
+on:
+  push:
+    branches: [main]
+    paths: ['plugin/**', '.github/workflows/vst3.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2022]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: 8.0.12
+          path: JUCE
+          persist-credentials: false
+      - name: Universal macOS
+        if: runner.os == 'macOS'
+        run: |
+          cmake -S plugin -B build -G Xcode -DJUCE_DIR="$PWD/JUCE" '-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+      - name: Windows x64
+        if: runner.os == 'Windows'
+        run: cmake -S plugin -B build -A x64 "-DJUCE_DIR=$pwd/JUCE"
+      - run: cmake --build build --config Release --parallel 3
+      - name: Test and package Mac
+        if: runner.os == 'macOS'
+        run: |
+          build/Release/Check
+          cd build/Noise_artefacts/Release/VST3
+          lipo dvd.noise.vst3/Contents/MacOS/dvd.noise -verify_arch arm64 x86_64
+          codesign --force --deep --sign - dvd.noise.vst3
+          codesign --verify --deep --strict dvd.noise.vst3
+          ditto -c -k --keepParent dvd.noise.vst3 "$GITHUB_WORKSPACE/dvd.noise-Mac-Universal.zip"
+      - name: Test and package Windows
+        if: runner.os == 'Windows'
+        run: |
+          build/Release/Check.exe
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python plugin/factory.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Compress-Archive -Path build/Noise_artefacts/Release/VST3/dvd.noise.vst3 -DestinationPath dvd.noise-Win64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dvd.noise-${{ runner.os }}
+          path: dvd.noise-*.zip
+          if-no-files-found: error

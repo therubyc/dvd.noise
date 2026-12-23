@@ -1,0 +1,11 @@
+Build from Source with JUCE 8.0.12, CMake >= 3.22, C++17.
+Windows x64 developer prompt:
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DJUCE_DIR=C:/path/to/JUCE
+cmake --build build
+build\Check.exe
+python factory.py
+
+Mac: bash Build-Mac.command (requires Xcode tools, git, CMake, network).
+Builds for the local architecture. No install or notarization. Untested.
+Check renders demo.raw (48 kHz stereo float32 LE) and the UI snapshot in the working directory.
+JUCE terms and source: see JUCE-LICENSE.md and https://github.com/juce-framework/JUCE/tree/8.0.12
