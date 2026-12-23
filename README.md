@@ -1,0 +1,66 @@
+# dvd.noise
+
+Ein Klanglabor für Dub, Ambient und Deep House. Gesucht ist ein Hintergrund, der eine Aufnahme zusammenhält und zwischen Bass, Akkord und Echo weiterlebt. Die zentrale Hörfrage lautet **Was fehlt, wenn man die Fläche stummschaltet?**
+
+Stand Dezember 2026 · Vier Offline-Experimente · 13 Hörbeispiele · Die Plugin-Entwicklung steht noch aus.
+
+## Hörpfad
+
+1. [Dub Study](demos/dvd.noise-00-Dub-Study.mp3) ist der bisherige Favorit. Den Puls und den ursprünglichen Charakter erhalten.
+2. [Air A/B](demos/dvd.noise-AB.mp3) zeigt die Grenze von gefiltertem Rauschen. Alle acht Sekunden wechselt die Zusatzspur zwischen aus und an.
+3. [Undercurrent](demos/dvd.noise-Undercurrent.mp3) ersetzt den gleichmäßigen Luftstrom durch kurze, wiederkehrende Fragmente.
+4. [Afterglow](demos/dvd.noise-Afterglow.mp3) lässt die Fläche aus den jeweiligen Akkorden und Echos entstehen.
+
+[Studiojournal, Quellen und Plugin-Entwurf](STUDIO.md) · [Renderer](lab/) · [Alle MP3s](demos/)
+
+## 01 · Dub Study
+
+32 Sekunden bei 90 BPM, D-Moll. Die erste Runde kam sehr gut an. Das spätere Feedback zu White Noise bezieht sich auf Air. Die sechs Stimmen bleiben als eigenständige Klangfarben erhalten.
+
+| Solo | Verfahren |
+| --- | --- |
+| [Pressure](demos/dvd.noise-01-Pressure.mp3) | Bewegte Tiefpässe und breite Resonanzen um 110 und 293 Hz geben dem Luftstrom Gewicht. |
+| [Phantom Chords](demos/dvd.noise-02-Phantom-Chords.mp3) | Gestimmte Resonatoren lassen einen Dm9 aus dem Rauschen auftauchen. |
+| [Magnetic Memory](demos/dvd.noise-03-Magnetic-Memory.mp3) | Schwankende Obertöne, kurze Pegelverluste und weiche Sättigung erzeugen den Eindruck eines alten Bandes. |
+| [Organic Dust](demos/dvd.noise-04-Organic-Dust.mp3) | Einzelne Impulse werden durch zwei unterschiedlich lange Echos zu einer rhythmischen Schicht. |
+| [Transmission](demos/dvd.noise-05-Transmission.mp3) | Unterbrochene Resonanzbänder wirken wie Fragmente einer Funkübertragung. |
+| [Submerged](demos/dvd.noise-06-Submerged.mp3) | Impulse regen langsam ausklingende, leicht unharmonische Resonanzen an. |
+
+## 02 · Air
+
+[Mit Zusatzspur](demos/dvd.noise-With-Air.mp3) · [Zusatzspur solo, 2,7-fach angehoben](demos/dvd.noise-Air-Solo.mp3)
+
+Undertow, Murmur und Oxide teilen sich eine breitbandige Quelle. Trotz Filterbewegung und Feedback blieb der Höreindruck zu nah an weißem Rauschen. Diesen Versuch als Gegenprobe behalten. Für das A/B gilt derselbe Grundpegel. Die ursprüngliche Dub Study enthält bereits Texturen.
+
+## 03 · Undercurrent
+
+[ABC-Vergleich](demos/dvd.noise-ABC.mp3) mit Flutter ab 0:00, Current ab 0:08 und Residual ab 0:16. Flutter trägt die auffälligen Gesten, Current den tieferen Verlauf und Residual die Tonalität. Alle drei Varianten sind Mischungen. Die erste Fassung klang zu sehr nach einzelnen Rufen. Die finale Fassung begrenzt diese Spitzen. Die Wirkung bleibt etwas unter Wasser. Eine trockenere Variante steht noch aus.
+
+## 04 · Afterglow
+
+| Zeit | Inhalt |
+| --- | --- |
+| 0:00 / 0:08 | Soft Dub erst solo, dann im Groove. Versetzte Akkorde, 375 ms Echo, Current im Hintergrund. |
+| 0:24 / 0:32 | Glass Tide erst solo, dann im Groove. Einzelne Töne, 562,5 ms Echo, Residual im Hintergrund. |
+
+Je 16 Takte bei 120 BPM. Die vollständigen WAVs dauern jeweils 32 Sekunden. Die Klicks im ersten Entwurf verdeckten die Harmonie. Im finalen Versuch sind sie deutlich leiser. Beide Studien sind noch offen für Feedback.
+
+## Lokal rendern
+
+Im Repo-Stamm mit Node.js, Python 3 und FFmpeg im PATH ausführen. Die ersten beiden Runden brauchen keine Python-Pakete.
+
+~~~sh
+python lab/render.py
+~~~
+
+Die Ausgaben landen in build/. Gleichnamige Renderdateien werden ersetzt. Die zehn MP3s der ersten zwei Runden wurden unter Windows neu erzeugt und bytegenau mit den archivierten Beispielen verglichen. Andere Encoder-Versionen können abweichen.
+
+Für die folgenden zwei Runden in einer Python-Umgebung mit NumPy und SciPy der Reihe nach ausführen.
+
+~~~sh
+python -m pip install numpy scipy
+python lab/undercurrent.py
+python lab/afterglow.py
+~~~
+
+Diese beiden Skripte wurden aus den Sitzungsprotokollen rekonstruiert und syntaktisch geprüft. Der erneute Audiotest steht aus. Die MP3s in demos/ sind die ursprünglichen Hörfassungen. Die Python-Skripte erzeugen die vollständigen Stereo-WAVs mit 48 kHz aus intern mit 24 kHz berechneten Signalen. Die Normalisierung über ganze Dateien und die zirkulären Delays sind Offline-Verfahren.
