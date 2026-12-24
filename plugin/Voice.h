@@ -34,7 +34,9 @@ struct Line {
  }
  void push(float x){data[i]=x;if(++i==int(data.size()))i=0;}
 };
+#include "Lab.h"
 struct Voice {
+ Lab lab;
  Resonance modes[6],radio,body;
  Pole dark,deep,diff,hiss,slow,grain,low;
  Line line[4];
@@ -50,9 +52,10 @@ struct Voice {
   *this=Voice{};sr=rate;dt=1/sr;seed+=c*17767;motion=c*1.47f;
   float freqs[]={510,108,2330,4700,1.8f,180,1180,130,7700};
   for(int j=0;j<9;j++)coef[j]=1-expf(-tau*freqs[j]/sr);
+  lab.init(sr);
   for(auto& d:line)d.setup(.34f*sr);
  }
- void run(float in,float env,float attack,const float* v,const float* weights,float root,int c,float* out){
+ void run(float in,float env,float attack,const float* v,const float* weights,float root,int c,float* out,const float* select){
   float n=randf(),f=slow.lp(n,coef[4])*sqrtf(sr/6);
   motion+=(.39f+.18f*v[9])*dt;if(motion>tau)motion-=tau;
   float l=sinf(motion),s=sinf(motion*3+.75f*l),dr=v[9];
@@ -78,7 +81,8 @@ struct Voice {
   float x=0;for(int j=0;j<6;j++)x+=weights[j]*voices[j];
   float origin=.19f*tanhf(x)*v[2]*env;
   float dust=.25f*tanhf(4*grit+.33f*bodyTone+.34f*fine)*v[3]*(.09f*env+.94f*attack);
-  float src=(in*(1-.91f*attack))+.95f*v[5]*(origin+dust);
+  float field=lab.process(in,origin,dust,attack,env,dr,root,l,s,grit,n,v,select,c);
+  float src=(in*(1-.91f*attack))+.95f*v[5]*(origin+dust+field);
   float h=src-low.lp(src,coef[7]);
   float d[4],times[]={.0793f,.1137f,.1771f,.2693f};
   for(int j=0;j<4;j++){
@@ -90,8 +94,7 @@ struct Voice {
   float sum=.5f*(d[0]+d[1]+d[2]+d[3]),fb=.42f+.555f*v[6];
   for(int j=0;j<4;j++)line[j].push(tanhf(.46f*h*(j==2?-1:1)+fb*(sum-d[j])));
   float residue=.84f*v[4]*(d[0]-d[1]+d[2]+d[3])*(1-.58f*attack);
-  out[0]=origin;out[1]=dust;out[2]=residue;
+  out[0]=origin+field;out[1]=dust;out[2]=residue;
  }
 };
 }
-

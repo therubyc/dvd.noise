@@ -6,15 +6,16 @@ int main(){
  ScopedJuceInitialiser_GUI gui;
  std::unique_ptr<AudioProcessor> p(createPluginFilter());
  auto params=p->getParameters();
- if(params.size()!=13)return 1;
+ if(params.size()!=18)return 1;
  auto set=[&](int i,float v){params[i]->setValueNotifyingHost(v);};
  MemoryBlock mem;p->getStateInformation(mem);set(2,0);
  p->setStateInformation(mem.getData(),int(mem.getSize()));
  if(std::abs(params[2]->getValue()-.62f)>.001f)return 2;
  MidiBuffer midi;
  for(int sr:{44100,48000,96000}){
-  for(int j=0;j<6;j++){
-   set(0,j/5.f);set(1,.5f);set(6,1);set(10,0);set(11,1);
+  for(int j=0;j<9;j++){
+   set(13,j<6?0:(j-5)/3.f);set(14,.8f);set(15,.4f);set(16,.5f);set(17,.7f);
+   set(0,j<6?j/5.f:0);set(2,j<6?.62f:0);set(3,j<6?.22f:0);set(4,j<6?.62f:0);set(1,.5f);set(6,1);set(10,0);set(11,1);
    p->prepareToPlay(sr,127);
    double energy=0;
    for(int n=0;n<sr*2;n+=127){
