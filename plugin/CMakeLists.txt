@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(Noise VERSION 0.2.0 LANGUAGES C CXX)
+project(Noise VERSION 0.3.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 add_subdirectory("${JUCE_DIR}" JUCE)
 juce_add_plugin(Noise COMPANY_NAME DVD BUNDLE_ID audio.dvd.noise PLUGIN_MANUFACTURER_CODE Dvds PLUGIN_CODE NsDv NEEDS_MIDI_INPUT FALSE FORMATS VST3 PRODUCT_NAME "dvd.noise" VST3_CATEGORIES Fx Other)

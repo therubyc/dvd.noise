@@ -6,7 +6,7 @@ int main(){
  ScopedJuceInitialiser_GUI gui;
  std::unique_ptr<AudioProcessor> p(createPluginFilter());
  auto params=p->getParameters();
- if(params.size()!=18)return 1;
+ if(params.size()!=26)return 1;
  auto set=[&](int i,float v){params[i]->setValueNotifyingHost(v);};
  MemoryBlock mem;p->getStateInformation(mem);set(2,0);
  p->setStateInformation(mem.getData(),int(mem.getSize()));
@@ -34,6 +34,20 @@ int main(){
  p->prepareToPlay(48000,128);
  AudioBuffer<float> silent(2,128);silent.clear();p->processBlock(silent,midi);
  if(silent.getMagnitude(0,128)!=0)return 5;
+ for(int j=1;j<=4;j++){
+  set(1,.5f);set(2,0);set(3,0);set(4,0);set(10,0);set(11,1);
+  set(18,j*.25f);set(19,1);set(20,1);set(21,1);set(22,1);set(23,1);set(24,1);
+  p->prepareToPlay(48000,128);
+  float peak=0;
+  for(int n=0;n<375;n++){
+   silent.clear();p->processBlock(silent,midi);
+   for(int c=0;c<2;c++)for(int i=0;i<128;i++){
+    auto x=silent.getSample(c,i);if(!std::isfinite(x))return 8;
+    peak=jmax(peak,std::abs(x));
+   }
+  }
+  if(peak<.0001f)return 9;
+ }
  std::ofstream out("demo.raw",std::ios::binary);
  constexpr int sr=48000;
  for(int part=0;part<11;part++){
