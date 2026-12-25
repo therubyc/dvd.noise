@@ -2,6 +2,16 @@
 
 Ein Klanglabor für Dub, Ambient und Deep House. Gesucht ist ein Hintergrund, der eine Aufnahme zusammenhält und zwischen Bass, Akkord und Echo weiterlebt. Die zentrale Hörfrage lautet **Was fehlt, wenn man die Fläche stummschaltet?**
 
+## 0.3.0 · Surface
+
+[Windows x64](https://github.com/therubyc/dvd.noise/actions/runs/51776983546/artifacts/17845381246) · [macOS Universal (Apple Silicon und Intel)](https://github.com/therubyc/dvd.noise/actions/runs/51777146934/artifacts/17846400418) · [Bedienung, Nutzungsrechte und Paper](plugin/SURFACE.md)
+
+Bei GitHub anmelden und beide ZIP-Ebenen entpacken. Das komplette Bundle `dvd.noise.vst3` in den VST3-Ordner kopieren. Die Downloads sind zeitlich begrenzt. Der Mac-Build ist lokal signiert und nicht notarisiert.
+
+**17 Runout dub** kombiniert einen wiederkehrenden Schleifer mit der Vinyl-Verzerrung. Unter **Vinyl + Textures** kannst du beide getrennt regeln. Für den direkten Vergleich wähle **15 Outer edge** und bewege nur **Inner** von außen nach innen. **16 Last groove** bringt zusätzlich mehr Drive und einen anderen Nadelradius ins Spiel.
+
+Die Szenen 17–20 zeigen Runout, Capstan, Porcelain Rain und Vent Shaft. Die vier synthetischen Texturen darfst du auch kommerziell ohne Namensnennung verwenden. Bei älteren Projekten starten beide neuen Effekte ausgeschaltet.
+
 ## 0.2.0 · Field Lab
 
 VST3-Audioeffekt für Mono- und Stereospuren. Sechs Klangquellen, drei zusätzliche Lab-Modi und 14 Szenen.
