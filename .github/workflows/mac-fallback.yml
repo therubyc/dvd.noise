@@ -39,6 +39,6 @@ jobs:
           ditto -c -k --keepParent dvd.noise.vst3 "$GITHUB_WORKSPACE/dvd.noise-Mac-Universal.zip"
       - uses: actions/upload-artifact@v4
         with:
-          name: dvd.noise-${{ runner.os }}
+          name: dvd.noise-${{ runner.os }}-Universal
           path: dvd.noise-*.zip
           if-no-files-found: error
