@@ -2,7 +2,29 @@
 
 Ein Klanglabor für Dub, Ambient und Deep House. Gesucht ist ein Hintergrund, der eine Aufnahme zusammenhält und zwischen Bass, Akkord und Echo weiterlebt. Die zentrale Hörfrage lautet **Was fehlt, wenn man die Fläche stummschaltet?**
 
-Stand Dezember 2026 · Vier Offline-Experimente · 13 Hörbeispiele · Die Plugin-Entwicklung steht noch aus.
+## 0.2.0 · Field Lab
+
+VST3-Audioeffekt für Mono- und Stereospuren. Sechs Klangquellen, drei zusätzliche Lab-Modi und 14 Szenen.
+
+[Windows x64](https://github.com/therubyc/dvd.noise/actions/runs/51654089308/artifacts/17795518319) · [macOS Universal (Apple Silicon und Intel)](https://github.com/therubyc/dvd.noise/actions/runs/51655620542/artifacts/17797875180) · [Bedienung](plugin/FIELD-LAB.md) · [Quellcode](plugin/)
+
+Die Downloads sind zeitlich begrenzte GitHub-Actions-Artefakte. Bei GitHub anmelden und beide ZIP-Ebenen entpacken. Das komplette Bundle `dvd.noise.vst3` in den VST3-Ordner kopieren. Der Mac-Build ist lokal signiert und nicht notarisiert.
+
+**[Field Lab anhören · 28 Sekunden](demos/dvd.noise-02-Field-Lab.mp3)**
+
+| Zeit | Szene | Modus |
+| --- | --- | --- |
+| 0:00 | Trockener Puls und Akkord | Eingang |
+| 0:04 | 09 Transformer | Coil · frei laufend |
+| 0:08 | 10 Bus chatter | Coil · Follow |
+| 0:12 | 11 Phase detector | Lock-In · Follow |
+| 0:16 | 12 Ghost relay | Lock-In · Duck |
+| 0:20 | 13 Live wires | Patch · Follow |
+| 0:24 | 14 Feedback desk | Patch · frei laufend |
+
+Zum Einstieg Szene 11 hinter einen kurzen D-Moll-Akkord legen. Tune langsam um 17 % bewegen und mit Regen die Frequenzauswahl verengen. Für den Lab-Layer allein Dry, Origin, Dust und Residue auf null stellen. Free und Duck können auch bei gestopptem Transport hörbar bleiben.
+
+Die folgenden vier Studien dokumentieren die Entwicklung vor der Echtzeitversion.
 
 ## Hörpfad
 
